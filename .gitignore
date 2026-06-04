@@ -1,0 +1,15 @@
+# Local configuration secrets
+.env
+
+# Go build binary outputs
+*.exe
+*.test
+/bin/
+
+# IDE and Editor configurations
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

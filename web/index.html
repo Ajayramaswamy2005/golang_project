@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Distributed URL Shortener 2026 - A high performance links management platform with real-time analytics.">
+    <title>Distributed URL Shortener 2026</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">⚡</span>
+                <h1 id="app-title">LINK<span>2026</span></h1>
+            </div>
+            <p class="subtitle">Distributed. Secure. Ultra-Fast URL Shortening.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Shortener Form -->
+            <section class="card shortener-card">
+                <div class="card-header">
+                    <h2>Shorten a Link</h2>
+                    <p>Create clean, tracked URLs in seconds.</p>
+                </div>
+                
+                <form id="shorten-form" class="form-container">
+                    <div class="input-group">
+                        <label for="long-url">Long Destination URL</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔗</span>
+                            <input type="url" id="long-url" placeholder="https://example.com/very/long/destination/path" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="custom-alias">Custom Alias (Optional)</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">✍</span>
+                                <input type="text" id="custom-alias" placeholder="e.g. promo2026" maxlength="15" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="expires-in">Expiration</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">⏳</span>
+                                <select id="expires-in">
+                                    <option value="0">Never (Permanent)</option>
+                                    <option value="60">1 Hour</option>
+                                    <option value="1440">24 Hours (1 Day)</option>
+                                    <option value="10080">7 Days</option>
+                                    <option value="43200">30 Days</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-shorten" class="btn btn-primary">
+                        <span id="btn-text">Generate Short Link</span>
+                        <span id="btn-loader" class="loader hidden"></span>
+                    </button>
+                </form>
+
+                <!-- Result Area (hidden initially) -->
+                <div id="result-box" class="result-box hidden">
+                    <div class="result-header">
+                        <h3>Your Link is Ready!</h3>
+                    </div>
+                    <div class="copy-field">
+                        <input type="text" id="shortened-url" readonly>
+                        <button id="btn-copy" class="btn btn-secondary">Copy</button>
+                    </div>
+                    <p id="expiry-notice" class="expiry-notice"></p>
+                </div>
+
+                <div id="error-box" class="error-box hidden">
+                    <span class="error-icon">❌</span>
+                    <span id="error-message"></span>
+                </div>
+            </section>
+
+            <!-- Right Panel: Analytics LookUp -->
+            <section class="card analytics-card">
+                <div class="card-header">
+                    <h2>Link Analytics</h2>
+                    <p>Track redirection traffic and visitor statistics.</p>
+                </div>
+
+                <div class="lookup-bar">
+                    <div class="input-wrapper">
+                        <span class="input-icon">📊</span>
+                        <input type="text" id="analytics-code" placeholder="Enter short code (e.g. promo2026)" autocomplete="off">
+                    </div>
+                    <button id="btn-track" class="btn btn-accent">Track Stats</button>
+                </div>
+
+                <!-- Stats Dashboard Display (hidden initially or empty state) -->
+                <div id="stats-dashboard" class="stats-dashboard hidden">
+                    
+                    <!-- Counters Row -->
+                    <div class="stats-overview">
+                        <div class="stat-tile">
+                            <span class="stat-label">Total Redirections</span>
+                            <span id="stat-total-clicks" class="stat-value">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Layout for Charts / Stats -->
+                    <div class="stats-grid">
+                        
+                        <!-- Referrers -->
+                        <div class="stats-block">
+                            <h3>Top Referrers</h3>
+                            <ul id="list-referrers" class="stats-list">
+                                <!-- Dynamic items -->
+                            </ul>
+                        </div>
+
+                        <!-- Browsers -->
+                        <div class="stats-block">
+                            <h3>Top Browsers</h3>
+                            <ul id="list-browsers" class="stats-list">
+                                <!-- Dynamic items -->
+                            </ul>
+                        </div>
+
+                    </div>
+
+                    <!-- Clicks Over Time -->
+                    <div class="stats-block full-width">
+                        <h3>Clicks Over Time (Last 7 Days)</h3>
+                        <div id="clicks-chart-container" class="chart-container">
+                            <!-- We can render beautiful CSS graphs representing click count -->
+                            <div id="chart-bars" class="chart-bars"></div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Traffic Logs -->
+                    <div class="stats-block full-width">
+                        <h3>Recent Redirection Logs</h3>
+                        <div class="table-container">
+                            <table id="table-logs">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>IP Address</th>
+                                        <th>Browser Signature</th>
+                                        <th>Referrer</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="logs-tbody">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Empty State -->
+                <div id="stats-empty-state" class="empty-state">
+                    <div class="empty-icon">📈</div>
+                    <p>Enter a short code above to load real-time analytics reports.</p>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>Distributed URL Shortener &copy; 2026. Architected for microsecond redirection latency.</p>
+        </footer>
+    </div>
+
+    <!-- Script connection -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
